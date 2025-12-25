@@ -1,0 +1,25 @@
+{
+  "_description": "Configuration for partition function calculation",
+  "_source": "Extracted from examples/use_case_2_partition_function.py",
+
+  "algorithm": "partition_function",
+  "temperature": 37.0,
+  "energy_model": "Turner2004",
+  "compute_probabilities": false,
+  "save_probabilities": false,
+  "gamma": 1.0,
+  "verbose": false,
+  "precision": 2,
+
+  "output": {
+    "format": "text",
+    "include_metadata": true,
+    "include_probabilities": false
+  },
+
+  "ensemble": {
+    "calculate_diversity": true,
+    "calculate_centroid": true,
+    "calculate_mea": true
+  }
+}

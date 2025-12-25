@@ -1,0 +1,23 @@
+{
+  "_description": "Configuration for MFE prediction script",
+  "_source": "Extracted from examples/use_case_1_mfe_prediction.py",
+
+  "algorithm": "mfe",
+  "temperature": 37.0,
+  "energy_model": "Turner2004",
+  "verbose": false,
+  "precision": 2,
+
+  "output": {
+    "format": "text",
+    "include_metadata": true,
+    "include_statistics": false
+  },
+
+  "validation": {
+    "convert_dna": true,
+    "check_ambiguous": true,
+    "min_length": 1,
+    "max_length": 10000
+  }
+}

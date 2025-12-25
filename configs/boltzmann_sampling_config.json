@@ -1,0 +1,34 @@
+{
+  "_description": "Configuration for Boltzmann sampling",
+  "_source": "Extracted from examples/use_case_6_boltzmann_sampling.py",
+
+  "algorithm": "boltzmann_sampling",
+  "temperature": 37.0,
+  "energy_model": "Turner2004",
+  "num_samples": 100,
+  "method": "full",
+  "nonredundant": false,
+  "show_diversity": false,
+  "top_structures": 10,
+  "verbose": false,
+  "precision": 2,
+
+  "sampling": {
+    "seed": null,
+    "max_attempts": 10000,
+    "unique_only": false
+  },
+
+  "diversity": {
+    "calculate_entropy": true,
+    "calculate_variance": true,
+    "structure_clustering": false
+  },
+
+  "output": {
+    "include_frequencies": true,
+    "include_energies": true,
+    "include_reference": true,
+    "max_display": 20
+  }
+}

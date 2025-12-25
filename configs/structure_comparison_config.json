@@ -1,0 +1,32 @@
+{
+  "_description": "Configuration for RNA structure comparison",
+  "_source": "Extracted from examples/use_case_5_structure_comparison.py",
+
+  "algorithm": "structure_comparison",
+  "metrics": ["base_pair", "tree_edit", "mountain"],
+  "calculate_similarity": true,
+  "show_details": false,
+  "verbose": false,
+  "precision": 4,
+
+  "distance_metrics": {
+    "base_pair_distance": true,
+    "tree_edit_distance": true,
+    "mountain_distance": true,
+    "hamming_distance": false
+  },
+
+  "similarity_metrics": {
+    "jaccard_similarity": true,
+    "sensitivity": true,
+    "specificity": true,
+    "f1_score": true,
+    "mcc": false
+  },
+
+  "output": {
+    "include_base_pairs": false,
+    "include_statistics": true,
+    "detailed_analysis": false
+  }
+}

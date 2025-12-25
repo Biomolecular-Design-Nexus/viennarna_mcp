@@ -1,0 +1,25 @@
+{
+  "_description": "Configuration for suboptimal structures generation",
+  "_source": "Extracted from examples/use_case_3_suboptimal_structures.py",
+
+  "algorithm": "suboptimal",
+  "temperature": 37.0,
+  "energy_model": "Turner2004",
+  "energy_range": 5.0,
+  "max_structures": 1000,
+  "output_format": "table",
+  "sorted": true,
+  "verbose": false,
+  "precision": 2,
+
+  "filtering": {
+    "remove_duplicates": true,
+    "min_energy_diff": 0.1
+  },
+
+  "output": {
+    "include_mfe": true,
+    "include_delta_energy": true,
+    "show_statistics": false
+  }
+}

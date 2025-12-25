@@ -1,0 +1,268 @@
+{
+  "project_name": "ViennaRNA MCP",
+  "description": "RNA secondary structure prediction and analysis toolkit with Model Context Protocol (MCP) integration",
+  "version": "1.0.0",
+  "creation_date": "2024-12-24",
+  "tools": [
+    {
+      "name": "predict_mfe_structure",
+      "type": "sync",
+      "description": "Predict minimum free energy secondary structure",
+      "runtime": "~0.1 sec",
+      "example_prompt": "Use predict_mfe_structure with sequence \"GGGAAACCC\""
+    },
+    {
+      "name": "calculate_partition_function",
+      "type": "sync",
+      "description": "Calculate thermodynamic ensemble properties",
+      "runtime": "~1-2 sec",
+      "example_prompt": "Use calculate_partition_function with sequence \"GGGAAACCC\" and save_probabilities True"
+    },
+    {
+      "name": "generate_suboptimal_structures",
+      "type": "sync",
+      "description": "Generate suboptimal structures within energy range",
+      "runtime": "~1-5 sec",
+      "example_prompt": "Use generate_suboptimal_structures with sequence \"GGGGAAAACCCC\" and energy_range 5.0"
+    },
+    {
+      "name": "predict_consensus_structure",
+      "type": "sync",
+      "description": "Predict consensus structure from alignment",
+      "runtime": "~2-10 sec",
+      "example_prompt": "Use predict_consensus_structure with alignment_file @examples/data/demo_alignment.fa"
+    },
+    {
+      "name": "compare_rna_structures",
+      "type": "sync",
+      "description": "Compare two RNA structures using distance metrics",
+      "runtime": "~0.1 sec",
+      "example_prompt": "Use compare_rna_structures with structure1 \"((....))\" and structure2 \"((....))\""
+    },
+    {
+      "name": "sample_boltzmann_ensemble",
+      "type": "sync",
+      "description": "Sample structures from Boltzmann ensemble",
+      "runtime": "~1-5 sec",
+      "example_prompt": "Use sample_boltzmann_ensemble with sequence \"GGGAAACCC\" and num_samples 20"
+    },
+    {
+      "name": "submit_mfe_prediction",
+      "type": "submit",
+      "description": "Submit MFE prediction for background processing",
+      "use_case": "Batch processing, workflow integration",
+      "example_prompt": "Submit MFE prediction for sequence \"GGGAAACCC\" with job_name \"test_mfe\""
+    },
+    {
+      "name": "submit_partition_function",
+      "type": "submit",
+      "description": "Submit partition function calculation",
+      "use_case": "Large sequences, detailed analysis",
+      "example_prompt": "Submit partition function for sequence \"LONG_SEQUENCE\""
+    },
+    {
+      "name": "submit_suboptimal_structures",
+      "type": "submit",
+      "description": "Submit suboptimal structure generation",
+      "use_case": "Large energy ranges, extensive sampling",
+      "example_prompt": "Submit suboptimal structure generation for sequence \"GGGGAAAACCCC\" with energy_range 15.0"
+    },
+    {
+      "name": "submit_consensus_structure",
+      "type": "submit",
+      "description": "Submit consensus structure prediction",
+      "use_case": "Large alignments, comparative analysis",
+      "example_prompt": "Submit consensus prediction for alignment @examples/data/demo_alignment.fa"
+    },
+    {
+      "name": "submit_boltzmann_sampling",
+      "type": "submit",
+      "description": "Submit Boltzmann sampling",
+      "use_case": "Large sample counts, diversity studies",
+      "example_prompt": "Submit Boltzmann sampling for sequence \"GGGAAACCC\" with num_samples 1000"
+    },
+    {
+      "name": "submit_batch_mfe_prediction",
+      "type": "submit",
+      "description": "Submit batch MFE processing",
+      "use_case": "Multiple sequences, parallel processing",
+      "example_prompt": "Submit batch MFE prediction for sequences [\"GGGAAACCC\", \"AAAUUUGGG\", \"CCCCUUUUGGGG\"]"
+    },
+    {
+      "name": "get_job_status",
+      "type": "job_management",
+      "description": "Check job progress and status",
+      "example_prompt": "Check job status for job_id \"abc123\""
+    },
+    {
+      "name": "get_job_result",
+      "type": "job_management",
+      "description": "Get results when job completed",
+      "example_prompt": "Get job result for job_id \"abc123\""
+    },
+    {
+      "name": "get_job_log",
+      "type": "job_management",
+      "description": "View execution logs and debug info",
+      "example_prompt": "Get job log for job_id \"abc123\" with tail 100"
+    },
+    {
+      "name": "cancel_job",
+      "type": "job_management",
+      "description": "Cancel running job",
+      "example_prompt": "Cancel job with job_id \"abc123\""
+    },
+    {
+      "name": "list_jobs",
+      "type": "job_management",
+      "description": "List all jobs with status filter",
+      "example_prompt": "List all jobs with status \"running\""
+    }
+  ],
+  "scripts": [
+    {
+      "name": "mfe_prediction.py",
+      "description": "Predict MFE secondary structure",
+      "runtime": "~0.1 sec",
+      "example_command": "python scripts/mfe_prediction.py --sequence \"GAGUAGUGGAACCAGGCUAUGUUUGUGACUCGCAGACUAACA\""
+    },
+    {
+      "name": "partition_function.py",
+      "description": "Calculate ensemble properties",
+      "runtime": "~1-2 sec",
+      "example_command": "python scripts/partition_function.py --input examples/data/simple_rna.seq --save-probabilities"
+    },
+    {
+      "name": "suboptimal_structures.py",
+      "description": "Generate suboptimal structures",
+      "runtime": "~1-5 sec",
+      "example_command": "python scripts/suboptimal_structures.py --sequence \"GGGGAAAACCCC\" --energy-range 5.0"
+    },
+    {
+      "name": "consensus_structure.py",
+      "description": "Predict consensus from alignment",
+      "runtime": "~2-10 sec",
+      "example_command": "python scripts/consensus_structure.py --alignment examples/data/demo_alignment.fa --show-individual"
+    },
+    {
+      "name": "structure_comparison.py",
+      "description": "Compare two RNA structures",
+      "runtime": "~0.1 sec",
+      "example_command": "python scripts/structure_comparison.py --file1 examples/data/structure1.db --file2 examples/data/structure2.db"
+    },
+    {
+      "name": "boltzmann_sampling.py",
+      "description": "Sample Boltzmann ensemble",
+      "runtime": "~1-5 sec",
+      "example_command": "python scripts/boltzmann_sampling.py --sequence \"GGGAAACCC\" --num-samples 50"
+    }
+  ],
+  "demo_data": [
+    {
+      "file": "simple_rna.seq",
+      "description": "Single RNA sequence (42 nt) for basic testing",
+      "content": "GAGUAGUGGAACCAGGCUAUGUUUGUGACUCGCAGACUAACA",
+      "used_by": ["mfe_prediction", "partition_function", "boltzmann_sampling"]
+    },
+    {
+      "file": "demo_alignment.fa",
+      "description": "3-sequence alignment for consensus structure prediction",
+      "content": "Multi-sequence FASTA alignment",
+      "used_by": ["consensus_structure"]
+    },
+    {
+      "file": "structure1.db",
+      "description": "Example RNA structure in dot-bracket notation",
+      "content": "((....)).",
+      "used_by": ["structure_comparison"]
+    },
+    {
+      "file": "structure2.db",
+      "description": "Example RNA structure in dot-bracket notation",
+      "content": "((....)).",
+      "used_by": ["structure_comparison"]
+    },
+    {
+      "file": "rnafold.seq",
+      "description": "ViennaRNA standard test sequences",
+      "content": "Collection of test RNA sequences",
+      "used_by": ["various tools"]
+    },
+    {
+      "file": "rnafold.gquad.fa",
+      "description": "G-quadruplex forming sequences",
+      "content": "G-rich sequences for specialized analysis",
+      "used_by": ["specialized analysis"]
+    },
+    {
+      "file": "alignment_fasta.fa",
+      "description": "Extended multiple sequence alignment",
+      "content": "Larger alignment for consensus prediction",
+      "used_by": ["consensus_structure"]
+    }
+  ],
+  "configs": [
+    {
+      "file": "mfe_prediction_config.json",
+      "description": "MFE prediction settings",
+      "parameters": ["temperature", "energy_model", "output_format", "validation"]
+    },
+    {
+      "file": "partition_function_config.json",
+      "description": "Partition function settings",
+      "parameters": ["temperature", "save_probabilities", "output_format"]
+    },
+    {
+      "file": "consensus_structure_config.json",
+      "description": "Consensus prediction settings",
+      "parameters": ["temperature", "show_individual", "consensus_threshold"]
+    },
+    {
+      "file": "structure_comparison_config.json",
+      "description": "Structure comparison settings",
+      "parameters": ["show_details", "metrics", "precision"]
+    },
+    {
+      "file": "suboptimal_structures_config.json",
+      "description": "Suboptimal generation settings",
+      "parameters": ["energy_range", "max_structures", "sorting"]
+    },
+    {
+      "file": "boltzmann_sampling_config.json",
+      "description": "Boltzmann sampling settings",
+      "parameters": ["num_samples", "show_diversity", "sampling_method"]
+    }
+  ],
+  "installation": {
+    "environment_manager": "mamba (preferred) or conda",
+    "python_version": "3.12",
+    "key_dependencies": [
+      "viennarna=2.7.1 (from bioconda)",
+      "fastmcp=2.14.1",
+      "loguru=0.7.3",
+      "click=8.3.1",
+      "pandas=2.3.3",
+      "numpy=2.4.0"
+    ],
+    "installation_time": "~2-3 minutes with mamba"
+  },
+  "features": {
+    "total_tools": 17,
+    "sync_tools": 6,
+    "submit_tools": 5,
+    "job_management_tools": 5,
+    "batch_tools": 1,
+    "standalone_scripts": 6,
+    "config_files": 6,
+    "demo_files": 7
+  },
+  "validation_status": {
+    "all_scripts_exist": true,
+    "all_configs_exist": true,
+    "all_demo_data_exists": true,
+    "server_file_exists": true,
+    "environment_exists": true,
+    "file_paths_verified": true,
+    "examples_tested": "validated from previous reports"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_description": "Configuration for consensus structure prediction",
+  "_source": "Extracted from examples/use_case_4_consensus_structure.py",
+
+  "algorithm": "alifold",
+  "temperature": 37.0,
+  "energy_model": "Turner2004",
+  "cv_factor": 1.0,
+  "nc_factor": 1.0,
+  "show_individual": false,
+  "verbose": false,
+  "precision": 2,
+
+  "alignment": {
+    "min_sequences": 2,
+    "validate_length": true,
+    "remove_gaps": false
+  },
+
+  "consensus": {
+    "method": "majority",
+    "gap_threshold": 0.5,
+    "conservation_threshold": 0.7
+  },
+
+  "output": {
+    "include_individual": false,
+    "include_alignment_info": true,
+    "show_conservation": false
+  }
+}

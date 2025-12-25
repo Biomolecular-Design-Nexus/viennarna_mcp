@@ -1,0 +1,8 @@
+{
+  "setup_commands": [
+    "(command -v mamba >/dev/null 2>&1 && mamba env create -p ./env python=3.12 -y) || (command -v conda >/dev/null 2>&1 && conda env create -p ./env python=3.12 -y) || (echo \"Warning: Neither mamba nor conda found, creating venv instead\" && python3 -m venv ./env)",
+    "(command -v mamba >/dev/null 2>&1 && mamba install -c bioconda viennarna -p ./env -y) || (command -v conda >/dev/null 2>&1 && conda install -c bioconda viennarna -p ./env -y) || echo \"Warning: ViennaRNA requires conda/mamba with bioconda channel\"",
+    "./env/bin/pip install loguru click pandas numpy tqdm",
+    "./env/bin/pip install --ignore-installed fastmcp"
+  ]
+}
