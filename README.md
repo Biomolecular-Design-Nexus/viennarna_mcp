@@ -57,30 +57,37 @@ This MCP provides comprehensive RNA secondary structure prediction and analysis 
 - Python 3.10+
 - ViennaRNA Package 2.7.1
 
-### Create Environment
+### Quick Setup
 
-Based on the environment setup report, follow these steps:
+The easiest way to set up the environment is using the provided setup script:
 
 ```bash
-# Navigate to the MCP directory
-cd /home/xux/Desktop/NucleicMCP/NucleicMCP/tool-mcps/viennarna_mcp
+cd viennarna_mcp
+bash quick_setup.sh
+```
 
-# Create conda environment (use mamba if available)
+This will automatically:
+- Create a conda/mamba environment
+- Install ViennaRNA from bioconda
+- Install Python and MCP dependencies
+
+### Manual Installation (Alternative)
+
+If you prefer manual installation:
+
+```bash
+# Create conda environment
 mamba create -p ./env python=3.12 -y
-# or: conda create -p ./env python=3.12 -y
-
-# Activate environment
 mamba activate ./env
-# or: conda activate ./env
 
 # Install ViennaRNA from bioconda
 mamba install -c bioconda viennarna -y
 
 # Install Python dependencies
-mamba run -p ./env pip install loguru click pandas numpy tqdm
+pip install loguru click pandas numpy tqdm
 
 # Install MCP dependencies
-mamba run -p ./env pip install --force-reinstall --no-cache-dir fastmcp
+pip install --force-reinstall --no-cache-dir fastmcp
 ```
 
 ### Verification
@@ -495,11 +502,8 @@ The `configs/` directory contains configuration templates:
 
 **Problem:** Environment not found
 ```bash
-# Recreate environment
-mamba create -p ./env python=3.12 -y
-mamba activate ./env
-mamba install -c bioconda viennarna -y
-pip install fastmcp loguru
+# Recreate environment using quick_setup.sh
+bash quick_setup.sh
 ```
 
 **Problem:** Import errors
