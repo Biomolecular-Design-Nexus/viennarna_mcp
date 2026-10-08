@@ -3,6 +3,7 @@
 
 import uuid
 import json
+import os
 import subprocess
 import threading
 from pathlib import Path
@@ -112,13 +113,17 @@ class JobManager:
 
                 # Run script
                 log_file = job_dir / "job.log"
+                # Inherit the parent environment (PATH, HOME, LD_LIBRARY_PATH,
+                # ...) and only add PYTHONPATH; passing env={...} alone wipes
+                # everything the child process may rely on.
+                child_env = {**os.environ, "PYTHONPATH": str(Path(script_path).parent)}
                 with open(log_file, 'w') as log:
                     process = subprocess.Popen(
                         cmd,
                         stdout=log,
                         stderr=subprocess.STDOUT,
                         cwd=str(Path(script_path).parent.parent),
-                        env={"PYTHONPATH": str(Path(script_path).parent)}
+                        env=child_env
                     )
                     self._running_jobs[job_id] = process
                     process.wait()
