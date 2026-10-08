@@ -80,8 +80,11 @@ If you prefer manual installation:
 mamba create -p ./env python=3.12 -y
 mamba activate ./env
 
-# Install ViennaRNA from bioconda
-mamba install -c bioconda viennarna -y
+# Install ViennaRNA from bioconda.
+# Pin gsl=2.6: the bioconda viennarna 2.7.x py3.12 builds link libgsl.so.25
+# (GSL 2.5/2.6 ABI) but declare `gsl >=2.7` (libgsl.so.27), so an unpinned
+# install produces `ImportError: libgsl.so.25: cannot open shared object file`.
+mamba install -c bioconda viennarna 'gsl=2.6' -y
 
 # Install Python dependencies
 pip install loguru click pandas numpy tqdm
