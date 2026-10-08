@@ -1,22 +1,29 @@
 #!/usr/bin/env python3
 """Test script for ViennaRNA MCP server."""
 
-import json
+import asyncio
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from server import mcp
 
+
+def call_tool(name, args):
+    """Invoke an MCP tool in-process and return its structured payload.
+
+    FastMCP 4.x exposes call_tool as a coroutine returning a ToolResult;
+    unwrap structured_content so callers get the plain result dict.
+    """
+    result = asyncio.run(mcp.call_tool(name, args))
+    return getattr(result, "structured_content", result)
+
 def test_mfe_prediction():
     """Test MFE prediction sync tool."""
     print("Testing MFE prediction...")
 
     # Test the tool function directly
-    result = mcp.call_tool(
-        "predict_mfe_structure",
-        {"sequence": "GGGAAACCC"}
-    )
+    result = call_tool("predict_mfe_structure", {"sequence": "GGGAAACCC"})
 
     print(f"Result: {result}")
 
@@ -32,7 +39,7 @@ def test_job_management():
     print("\nTesting job management...")
 
     # Submit a job
-    submit_result = mcp.call_tool(
+    submit_result = call_tool(
         "submit_mfe_prediction",
         {"sequence": "GGGAAACCC", "job_name": "test_job"}
     )
@@ -44,11 +51,11 @@ def test_job_management():
         print(f"✅ Job submitted with ID: {job_id}")
 
         # Check job status
-        status_result = mcp.call_tool("get_job_status", {"job_id": job_id})
+        status_result = call_tool("get_job_status", {"job_id": job_id})
         print(f"Status result: {status_result}")
 
         # List jobs
-        list_result = mcp.call_tool("list_jobs", {})
+        list_result = call_tool("list_jobs", {})
         print(f"List result: {list_result}")
 
         return True
