@@ -30,7 +30,7 @@ This directory contains example scripts and demo data for the ViennaRNA MCP tool
 - `adam10_5utr.aln`, `bcl-2_5utr.aln`, `ebag9_5utr.aln` - UTR alignments
 
 ### RNA Structures
-- `structure1.db` - Example structure in dot-bracket notation: `(((...)))`
+- `structure1.db` - Example structure in dot-bracket notation: `((....))`
 - `structure2.db` - Example structure in dot-bracket notation: `((....))`
 
 ## Quick Start Examples
@@ -57,7 +57,7 @@ python use_case_4_consensus_structure.py --alignment data/demo_alignment.fa --sh
 
 ### 5. Structure Comparison
 ```bash
-python use_case_5_structure_comparison.py --struct1 "(((...)))" --struct2 "((....))" --show-details
+python use_case_5_structure_comparison.py --struct1 "(((..)))" --struct2 "((....))" --show-details
 ```
 
 ### 6. Boltzmann Sampling
