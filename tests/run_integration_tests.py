@@ -98,7 +98,10 @@ class ViennaRNAMCPTestRunner:
                              error="Claude MCP list failed", stderr=result.stderr)
                 return False
 
-            if "ViennaRNA" in result.stdout and "✓ Connected" in result.stdout:
+            # Claude Code renders the health marker as either U+2713 (✓) or
+            # U+2714 (✔) depending on version; accept both.
+            connected = any(mark in result.stdout for mark in ("✓ Connected", "✔ Connected"))
+            if "ViennaRNA" in result.stdout and connected:
                 self.log_test("claude_mcp_registration", "passed",
                              output=result.stdout)
                 return True
