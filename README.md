@@ -593,11 +593,9 @@ mamba run -p ./env python -c "import RNA; print(RNA.fold('GGGAAACCC'))"
 # Activate environment
 mamba activate ./env
 
-# Set Python path
-export PYTHONPATH=./scripts:$PYTHONPATH
-
-# Run comprehensive tests
-python test_mcp_fixed.py
+# Run comprehensive tests (the test scripts add src/ and scripts/ to
+# sys.path themselves, so no PYTHONPATH is required)
+python tests/test_mcp_fixed.py
 ```
 
 ### Starting Dev Server
