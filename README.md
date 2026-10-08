@@ -512,7 +512,7 @@ bash quick_setup.sh
 **Problem:** Import errors
 ```bash
 # Verify ViennaRNA installation
-python -c "import RNA; print('ViennaRNA version:', RNA.version())"
+python -c "import RNA; print('ViennaRNA version:', RNA.__version__)"
 
 # Verify MCP installation
 python -c "from fastmcp import FastMCP; print('FastMCP imported successfully')"
