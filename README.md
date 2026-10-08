@@ -149,13 +149,13 @@ python scripts/mfe_prediction.py \
 python scripts/partition_function.py \
   --input examples/data/simple_rna.seq \
   --save-probabilities \
-  --output results/partition/
+  --output results/partition.txt
 ```
 
 **Parameters:**
 - `--input, -i`: Input sequence file (required)
 - `--sequence, -s`: Direct sequence string (alternative to input)
-- `--output, -o`: Output directory (default: results/)
+- `--output, -o`: Output file path (default: stdout)
 - `--save-probabilities`: Save base pair probabilities
 - `--temperature, -t`: Temperature in Celsius (default: 37.0)
 
@@ -165,12 +165,12 @@ python scripts/partition_function.py \
 python scripts/consensus_structure.py \
   --alignment examples/data/demo_alignment.fa \
   --show-individual \
-  --output results/consensus/
+  --output results/consensus.txt
 ```
 
 **Parameters:**
 - `--alignment, -a`: Multiple sequence alignment file (required)
-- `--output, -o`: Output directory (default: results/)
+- `--output, -o`: Output file path (default: stdout)
 - `--show-individual`: Show individual structure predictions
 - `--temperature, -t`: Temperature in Celsius (default: 37.0)
 
@@ -360,7 +360,7 @@ These tools return a job_id for tracking (> 10 minutes):
 ```bash
 python scripts/mfe_prediction.py \
   --sequence "GAGUAGUGGAACCAGGCUAUGUUUGUGACUCGCAGACUAACA" \
-  --output results/single_sequence/
+  --output results/single_sequence.txt
 ```
 
 **Using MCP (in Claude Code):**
@@ -382,7 +382,7 @@ Use predict_mfe_structure to process sequence "GAGUAGUGGAACCAGGCUAUGUUUGUGACUCGC
 python scripts/consensus_structure.py \
   --alignment examples/data/demo_alignment.fa \
   --show-individual \
-  --output results/consensus/
+  --output results/consensus.txt
 ```
 
 **Using MCP (in Claude Code):**
@@ -425,7 +425,7 @@ Use compare_rna_structures with file1 @examples/data/structure1.db and file2 @ex
 **Using Script:**
 ```bash
 for seq in "GGGAAACCC" "AAAUUUGGG" "CCCCUUUUGGGG"; do
-  python scripts/mfe_prediction.py --sequence "$seq" --output results/batch/
+  python scripts/mfe_prediction.py --sequence "$seq" --output "results/batch_$seq.txt"
 done
 ```
 
