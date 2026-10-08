@@ -5,7 +5,7 @@
 - **Strategy**: Single environment setup (Python >= 3.10)
 
 ## Package Manager Selection
-- **Available**: mamba (found at /home/xux/miniforge3/condabin/mamba)
+- **Available**: mamba (e.g. `/path/to/miniforge3/condabin/mamba`)
 - **Selected**: mamba (preferred over conda for faster installation)
 
 ## Main MCP Environment
@@ -49,7 +49,7 @@
 
 ```bash
 # Package manager verification
-which mamba  # /home/xux/miniforge3/condabin/mamba
+which mamba  # e.g. /path/to/miniforge3/condabin/mamba
 
 # Environment creation
 mamba create -p ./env python=3.12 -y

@@ -51,7 +51,7 @@
 
 ### 4. Job Manager Test
 - **Status**: ✅ Passed
-- **Job Directory**: `/home/xux/Desktop/NucleicMCP/NucleicMCP/tool-mcps/viennarna_mcp/jobs`
+- **Job Directory**: `<repo>/jobs`
 - **Active Jobs**: 5 jobs currently in system
 - **Notes**: Job management system functional and tracking jobs correctly
 

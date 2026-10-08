@@ -182,7 +182,7 @@ python scripts/consensus_structure.py \
 
 ```bash
 # Install MCP server for Claude Code
-cd /home/xux/Desktop/NucleicMCP/NucleicMCP/tool-mcps/viennarna_mcp
+cd /path/to/viennarna_mcp
 fastmcp install src/server.py --name ViennaRNA
 ```
 
@@ -204,8 +204,8 @@ Add to `~/.claude/settings.json`:
 {
   "mcpServers": {
     "ViennaRNA": {
-      "command": "/home/xux/Desktop/NucleicMCP/NucleicMCP/tool-mcps/viennarna_mcp/env/bin/python",
-      "args": ["/home/xux/Desktop/NucleicMCP/NucleicMCP/tool-mcps/viennarna_mcp/src/server.py"]
+      "command": "/path/to/viennarna_mcp/env/bin/python",
+      "args": ["/path/to/viennarna_mcp/src/server.py"]
     }
   }
 }
@@ -290,8 +290,8 @@ Add to `~/.gemini/settings.json`:
 {
   "mcpServers": {
     "ViennaRNA": {
-      "command": "/home/xux/Desktop/NucleicMCP/NucleicMCP/tool-mcps/viennarna_mcp/env/bin/python",
-      "args": ["/home/xux/Desktop/NucleicMCP/NucleicMCP/tool-mcps/viennarna_mcp/src/server.py"]
+      "command": "/path/to/viennarna_mcp/env/bin/python",
+      "args": ["/path/to/viennarna_mcp/src/server.py"]
     }
   }
 }
@@ -533,7 +533,7 @@ fastmcp install src/server.py --name ViennaRNA
 **Problem:** Tools not working
 ```bash
 # Test server directly
-cd /home/xux/Desktop/NucleicMCP/NucleicMCP/tool-mcps/viennarna_mcp
+cd /path/to/viennarna_mcp
 mamba run -p ./env python src/server.py
 ```
 
