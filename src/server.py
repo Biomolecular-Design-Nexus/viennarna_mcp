@@ -130,15 +130,11 @@ def predict_mfe_structure(
     try:
         from mfe_prediction import run_mfe_prediction
 
-        if sequence:
-            input_data = sequence
-        elif input_file:
-            input_data = input_file
-        else:
+        if not sequence and not input_file:
             return {"status": "error", "error": "Either sequence or input_file must be provided"}
 
         result = run_mfe_prediction(
-            input_data=input_data,
+            input_data=input_file, sequence=sequence,
             output_file=output_file,
             temperature=temperature
         )
@@ -174,15 +170,11 @@ def calculate_partition_function(
     try:
         from partition_function import run_partition_function
 
-        if sequence:
-            input_data = sequence
-        elif input_file:
-            input_data = input_file
-        else:
+        if not sequence and not input_file:
             return {"status": "error", "error": "Either sequence or input_file must be provided"}
 
         result = run_partition_function(
-            input_data=input_data,
+            input_data=input_file, sequence=sequence,
             output_file=output_file,
             temperature=temperature,
             save_probabilities=save_probabilities
@@ -221,15 +213,11 @@ def generate_suboptimal_structures(
     try:
         from suboptimal_structures import run_suboptimal_structures
 
-        if sequence:
-            input_data = sequence
-        elif input_file:
-            input_data = input_file
-        else:
+        if not sequence and not input_file:
             return {"status": "error", "error": "Either sequence or input_file must be provided"}
 
         result = run_suboptimal_structures(
-            input_data=input_data,
+            input_data=input_file, sequence=sequence,
             output_file=output_file,
             energy_range=energy_range,
             max_structures=max_structures,
@@ -347,15 +335,11 @@ def sample_boltzmann_ensemble(
     try:
         from boltzmann_sampling import run_boltzmann_sampling
 
-        if sequence:
-            input_data = sequence
-        elif input_file:
-            input_data = input_file
-        else:
+        if not sequence and not input_file:
             return {"status": "error", "error": "Either sequence or input_file must be provided"}
 
         result = run_boltzmann_sampling(
-            input_data=input_data,
+            input_data=input_file, sequence=sequence,
             output_file=output_file,
             num_samples=num_samples,
             temperature=temperature,

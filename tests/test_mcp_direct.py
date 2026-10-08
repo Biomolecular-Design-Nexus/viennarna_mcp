@@ -16,7 +16,7 @@ def test_mfe_prediction():
         from mfe_prediction import run_mfe_prediction
 
         # Test the script function directly
-        result = run_mfe_prediction(input_data="GGGAAACCC")
+        result = run_mfe_prediction(input_data=None, sequence="GGGAAACCC")
         print(f"Result: {result}")
 
         if result.get("mfe") is not None:
@@ -42,7 +42,7 @@ def test_partition_function():
     try:
         from partition_function import run_partition_function
 
-        result = run_partition_function(input_data="GGGAAACCC")
+        result = run_partition_function(input_data=None, sequence="GGGAAACCC")
         print(f"Result keys: {list(result.keys())}")
 
         if result.get("mfe_energy") is not None:
