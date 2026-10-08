@@ -83,7 +83,7 @@ Additional features:
 
 All scripts require:
 - Python 3.12+
-- ViennaRNA 2.7.1+
+- ViennaRNA 2.6.4+
 - Standard library modules: argparse, sys, pathlib, collections, etc.
 
 Run scripts in the MCP conda environment:

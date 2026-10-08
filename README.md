@@ -15,7 +15,7 @@
 
 ## Overview
 
-This MCP provides comprehensive RNA secondary structure prediction and analysis using ViennaRNA Package 2.7.1. It offers both fast synchronous operations for interactive use and background asynchronous processing for large-scale analysis.
+This MCP provides comprehensive RNA secondary structure prediction and analysis using ViennaRNA Package 2.6.4. It offers both fast synchronous operations for interactive use and background asynchronous processing for large-scale analysis.
 
 ### Features
 - **MFE Structure Prediction**: Minimum free energy secondary structure calculation
@@ -55,7 +55,7 @@ This MCP provides comprehensive RNA secondary structure prediction and analysis 
 ### Prerequisites
 - Conda or Mamba (mamba recommended for faster installation)
 - Python 3.10+
-- ViennaRNA Package 2.7.1
+- ViennaRNA Package 2.6.4
 
 ### Quick Setup
 
@@ -649,7 +649,7 @@ fastmcp dev src/server.py
 
 ## License
 
-This project is based on the ViennaRNA Package 2.7.1.
+This project is based on the ViennaRNA Package 2.6.4.
 
 ## Credits
 
@@ -672,6 +672,6 @@ Based on [ViennaRNA Package](https://github.com/ViennaRNA/ViennaRNA) by the Vien
 🚀 **Ready for deployment** - compatible with Claude Code and Gemini CLI
 
 **Total Tools**: 17 (5 job mgmt + 6 sync + 5 submit + 1 batch)
-**Framework**: FastMCP 2.14.1 + ViennaRNA 2.7.1
+**Framework**: FastMCP 4.x + ViennaRNA 2.6.4
 **Environment**: Python 3.12 with mamba/conda
 **Installation Time**: ~2-3 minutes with mamba
