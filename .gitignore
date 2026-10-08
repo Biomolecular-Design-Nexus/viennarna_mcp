@@ -20,3 +20,6 @@ output/
 test_output/
 logs/
 test_results/
+
+# Machine-generated integration test output (not source)
+reports/integration_test_results.json
