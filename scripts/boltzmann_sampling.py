@@ -106,8 +106,12 @@ def run_boltzmann_sampling(
     if config.get("temperature") != 37.0:
         RNA.cvar.temperature = config["temperature"]
 
-    # Create fold compound object
-    fc = RNA.fold_compound(rna_sequence)
+    # Create fold compound object. Stochastic backtracking (pbacktrack)
+    # needs the unique multiloop decomposition enabled (uniq_ML); without it
+    # pbacktrack() silently yields no structures.
+    md = RNA.md()
+    md.uniq_ML = 1
+    fc = RNA.fold_compound(rna_sequence, md)
 
     # Calculate reference structures
     mfe_structure, mfe_energy = fc.mfe()
@@ -138,6 +142,13 @@ def run_boltzmann_sampling(
             structures = list(fc.pbacktrack(1))
             if structures:
                 sampled_structures.extend(structures)
+
+    # A sampling run that yields nothing is a failure, not a success (R17)
+    if not sampled_structures:
+        raise RuntimeError(
+            "Boltzmann sampling produced no structures "
+            "(check uniq_ML / partition function state)"
+        )
 
     # Count structure frequencies
     structure_counts = Counter(sampled_structures)
