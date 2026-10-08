@@ -134,7 +134,19 @@ def run_partition_function(
     # Get base pairing probabilities if requested
     probabilities = None
     if config.get("compute_probabilities") or config.get("save_probabilities"):
-        probabilities = RNA.pr_fold(rna_sequence)
+        # ViennaRNA 2.x has no RNA.pr_fold(); the base-pair probability matrix
+        # comes from the fold compound. Emit an "i j prob" table (1-based) that
+        # save_probabilities_matrix() understands.
+        bpp = fc.bpp()
+        n = len(rna_sequence)
+        prob_lines = []
+        for i in range(n):
+            row = bpp[i]
+            for j in range(i + 1, n):
+                prob = row[j]
+                if prob > 0:
+                    prob_lines.append(f"{i + 1} {j + 1} {prob}")
+        probabilities = "\n".join(prob_lines) + ("\n" if prob_lines else "")
 
     # Prepare results
     result = {
