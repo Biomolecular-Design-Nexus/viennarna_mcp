@@ -314,13 +314,16 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter
     )
 
-    group = parser.add_mutually_exclusive_group(required=True)
+    # Inputs may be given as --structs A B, --files A B, or as the individual
+    # --struct1/--struct2 / --file1/--file2 pairs documented in the README.
+    # The group is therefore not `required`; the presence of a usable pair is
+    # validated below.
+    group = parser.add_mutually_exclusive_group()
     group.add_argument('--structs', nargs=2, metavar=('STRUCT1', 'STRUCT2'),
                        help='Two structures in dot-bracket notation')
     group.add_argument('--files', nargs=2, metavar=('FILE1', 'FILE2'),
                        help='Two files containing structures')
 
-    # Individual structure arguments for backwards compatibility
     parser.add_argument('--struct1', help='First structure (dot-bracket notation)')
     parser.add_argument('--struct2', help='Second structure (dot-bracket notation)')
     parser.add_argument('--file1', help='File containing first structure')
