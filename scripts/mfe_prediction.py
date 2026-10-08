@@ -19,7 +19,7 @@ Example:
 import argparse
 import sys
 from pathlib import Path
-from typing import Union, Optional, Dict, Any, Tuple
+from typing import Union, Optional, Dict, Any, Tuple, List
 import json
 
 # Essential scientific packages
@@ -118,6 +118,43 @@ def run_mfe_prediction(
     return result
 
 
+def run_batch_mfe_prediction(
+    sequences: List[str],
+    output_file: Optional[Union[str, Path]] = None,
+    config: Optional[Dict[str, Any]] = None,
+    **kwargs
+) -> Dict[str, Any]:
+    """Predict MFE structures for several sequences in a single call.
+
+    Used by the MCP ``submit_batch_mfe_prediction`` tool, which invokes this
+    script with ``--sequences`` (comma-separated).
+    """
+    config = {**DEFAULT_CONFIG, **(config or {}), **kwargs}
+
+    results = [
+        run_mfe_prediction(input_data=None, sequence=seq, config=config)
+        for seq in sequences
+    ]
+
+    output_text = "\n".join(format_mfe_output(r, config) for r in results)
+    saved = None
+    if output_file:
+        save_results(output_text, Path(output_file), config.get("verbose", False))
+        saved = str(output_file)
+
+    return {
+        "count": len(results),
+        "sequences": [r["sequence"] for r in results],
+        "results": results,
+        "output_file": saved,
+        "metadata": {
+            "algorithm": config["algorithm"],
+            "temperature": config["temperature"],
+            "energy_model": config["energy_model"],
+        },
+    }
+
+
 def format_mfe_output(result: Dict[str, Any], config: Dict[str, Any]) -> str:
     """Format MFE prediction results for output."""
     output_lines = []
@@ -149,6 +186,7 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--input', '-i', help='Input file containing RNA sequence')
     group.add_argument('--sequence', '-s', help='RNA sequence string')
+    group.add_argument('--sequences', help='Comma-separated RNA sequences (batch mode)')
 
     parser.add_argument('--output', '-o', help='Output file path')
     parser.add_argument('--config', '-c', help='Config file (JSON)')
@@ -171,6 +209,25 @@ def main():
         overrides["temperature"] = args.temperature
 
     try:
+        if args.sequences:
+            # Batch mode
+            seqs = [s.strip() for s in args.sequences.split(',') if s.strip()]
+            if not seqs:
+                print("❌ Error: --sequences was empty", file=sys.stderr)
+                sys.exit(1)
+            result = run_batch_mfe_prediction(
+                sequences=seqs,
+                output_file=args.output,
+                config=config,
+                **overrides
+            )
+            if not args.output:
+                for r in result["results"]:
+                    print(format_mfe_output(r, {**DEFAULT_CONFIG, **(config or {}), **overrides}))
+            print(f"✅ Success: {result.get('output_file') or 'Completed'} "
+                  f"({result['count']} sequences)")
+            return result
+
         # Run prediction
         result = run_mfe_prediction(
             input_data=args.input,
