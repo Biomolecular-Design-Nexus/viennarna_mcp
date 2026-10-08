@@ -183,7 +183,7 @@ python scripts/consensus_structure.py \
 ```bash
 # Install MCP server for Claude Code
 cd /path/to/viennarna_mcp
-fastmcp install src/server.py --name ViennaRNA
+fastmcp install claude-code src/server.py --name ViennaRNA
 ```
 
 ### Option 2: Manual Installation for Claude Code
@@ -527,7 +527,7 @@ claude mcp list
 
 # Re-add if needed
 claude mcp remove ViennaRNA
-fastmcp install src/server.py --name ViennaRNA
+fastmcp install claude-code src/server.py --name ViennaRNA
 ```
 
 **Problem:** Tools not working
@@ -605,8 +605,8 @@ python tests/test_mcp_fixed.py
 cd src
 mamba run -p ../env python server.py
 
-# Or use fastmcp dev mode
-fastmcp dev src/server.py
+# Or launch it under the MCP Inspector (FastMCP 4.x syntax)
+fastmcp dev inspector src/server.py
 ```
 
 ### Adding New Tools
