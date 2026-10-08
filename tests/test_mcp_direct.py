@@ -6,7 +6,7 @@ from pathlib import Path
 import time
 
 # Add paths
-sys.path.insert(0, str(Path(__file__).parent / "scripts"))
+sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
 def test_mfe_prediction():
     """Test MFE prediction directly."""
@@ -65,11 +65,11 @@ def test_job_manager():
     print("\nTesting job manager...")
 
     try:
-        sys.path.insert(0, str(Path(__file__).parent / "src"))
+        sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
         from jobs.manager import job_manager
 
         # Submit a job
-        script_path = str(Path(__file__).parent / "scripts" / "mfe_prediction.py")
+        script_path = str(Path(__file__).parent.parent / "scripts" / "mfe_prediction.py")
         args = {"sequence": "GGGAAACCC"}
 
         submit_result = job_manager.submit_job(
