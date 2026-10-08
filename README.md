@@ -183,7 +183,11 @@ python scripts/consensus_structure.py \
 ```bash
 # Install MCP server for Claude Code
 cd /path/to/viennarna_mcp
-fastmcp install claude-code src/server.py --name ViennaRNA
+# FastMCP 4.x registers `uv run --with <pkg> ... fastmcp run <server>` in an
+# isolated uv environment, so the server's own runtime dependencies must be
+# listed or the server fails to start (MissingModule: loguru/numpy).
+fastmcp install claude-code src/server.py --name ViennaRNA \
+  --with loguru --with viennarna --with numpy
 ```
 
 ### Option 2: Manual Installation for Claude Code
