@@ -231,9 +231,9 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  %(prog)s --struct1 "(((...)))" --struct2 "((....))"
-  %(prog)s --file1 structure1.txt --file2 structure2.txt
-  %(prog)s --struct1 "((...))" --struct2 "....." --show-details
+  %(prog)s --struct1 "(((..)))" --struct2 "((....))"
+  %(prog)s --file1 examples/data/structure1.db --file2 examples/data/structure2.db
+  %(prog)s --struct1 "((...))" --struct2 "......." --show-details
 
 Distance Metrics:
   - Base Pair Distance: Number of different base pairs
