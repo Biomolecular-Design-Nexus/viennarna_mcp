@@ -13,8 +13,8 @@ Features:
 - Support for various output formats
 
 Example:
-    python use_case_2_partition_function.py --sequence "GAGUAGUGGAACCAGGCUAUGUUUGUGACUCGCAGACUAACA"
-    python use_case_2_partition_function.py --input examples/data/rnafold.seq --save-probabilities
+    python examples/use_case_2_partition_function.py --sequence "GAGUAGUGGAACCAGGCUAUGUUUGUGACUCGCAGACUAACA"
+    python examples/use_case_2_partition_function.py --input examples/data/rnafold.seq --save-probabilities
 """
 
 import RNA

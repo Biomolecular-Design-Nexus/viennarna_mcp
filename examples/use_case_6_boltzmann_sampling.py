@@ -12,8 +12,8 @@ Features:
 - Statistics on sampled structures
 
 Example:
-    python use_case_6_boltzmann_sampling.py --sequence "UGGGAAUAGUCUCUUCCGAGUCUCGCGGGCGACGGGCGAUCUUCGAAAGUGGAAUCCGUACUUAUACCGCCUGUGCGGACUACUAUCCUGACCACAUAGU"
-    python use_case_6_boltzmann_sampling.py --input examples/data/rnafold.seq --num-samples 100
+    python examples/use_case_6_boltzmann_sampling.py --sequence "UGGGAAUAGUCUCUUCCGAGUCUCGCGGGCGACGGGCGAUCUUCGAAAGUGGAAUCCGUACUUAUACCGCCUGUGCGGACUACUAUCCUGACCACAUAGU"
+    python examples/use_case_6_boltzmann_sampling.py --input examples/data/rnafold.seq --num-samples 100
 """
 
 import RNA

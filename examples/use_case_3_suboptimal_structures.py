@@ -12,8 +12,8 @@ Features:
 - Statistics on structure diversity
 
 Example:
-    python use_case_3_suboptimal_structures.py --sequence "GGGGAAAACCCC" --energy-range 5.0
-    python use_case_3_suboptimal_structures.py --input examples/data/rnafold.seq --energy-range 3.0
+    python examples/use_case_3_suboptimal_structures.py --sequence "GGGGAAAACCCC" --energy-range 5.0
+    python examples/use_case_3_suboptimal_structures.py --input examples/data/rnafold.seq --energy-range 3.0
 """
 
 import RNA

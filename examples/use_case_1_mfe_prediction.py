@@ -12,8 +12,8 @@ Features:
 - Command-line interface
 
 Example:
-    python use_case_1_mfe_prediction.py --sequence "GAGUAGUGGAACCAGGCUAUGUUUGUGACUCGCAGACUAACA"
-    python use_case_1_mfe_prediction.py --input examples/data/rnafold.seq
+    python examples/use_case_1_mfe_prediction.py --sequence "GAGUAGUGGAACCAGGCUAUGUUUGUGACUCGCAGACUAACA"
+    python examples/use_case_1_mfe_prediction.py --input examples/data/rnafold.seq
 """
 
 import RNA
