@@ -13,7 +13,9 @@ Features:
 
 Example:
     python examples/use_case_3_suboptimal_structures.py --sequence "GGGGAAAACCCC" --energy-range 5.0
-    python examples/use_case_3_suboptimal_structures.py --input examples/data/rnafold.seq --energy-range 3.0
+    python examples/use_case_3_suboptimal_structures.py --input examples/data/simple_rna.seq --energy-range 3.0
+    (Use a single short sequence: rnafold.seq holds three sequences,
+     which read_sequence_file concatenates into one long sequence.)
 """
 
 import RNA
