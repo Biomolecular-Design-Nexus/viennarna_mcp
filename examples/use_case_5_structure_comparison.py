@@ -12,8 +12,8 @@ Features:
 - Support for different structure formats
 
 Example:
-    python examples/use_case_5_structure_comparison.py --struct1 "(((...)))" --struct2 "((....))"
-    python examples/use_case_5_structure_comparison.py --file1 structure1.txt --file2 structure2.txt
+    python examples/use_case_5_structure_comparison.py --struct1 "(((..)))" --struct2 "((....))"
+    python examples/use_case_5_structure_comparison.py --file1 examples/data/structure1.db --file2 examples/data/structure2.db
 """
 
 import RNA
