@@ -88,6 +88,13 @@ class JobManager:
                 cmd = [sys.executable, script_path]
                 for key, value in args.items():
                     if value is not None:
+                        # Boolean parameters map to argparse store_true flags:
+                        # emit the flag only when True and never pass a value
+                        # (passing 'True'/'False' made argparse exit 2).
+                        if isinstance(value, bool):
+                            if value:
+                                cmd.append(f"--{key.replace('_', '-')}")
+                            continue
                         # Handle special cases
                         if key == "output" or key == "output_file":
                             cmd.extend([f"--{key.replace('_', '-')}", str(value)])
