@@ -13,7 +13,7 @@ Features:
 
 Example:
     python examples/use_case_4_consensus_structure.py --alignment examples/data/alignment_fasta.fa
-    python examples/use_case_4_consensus_structure.py --sequences "SEQ1,SEQ2,SEQ3"
+    python examples/use_case_4_consensus_structure.py --sequences "GGGAAACCC,GGGAAACCU,GGGAAACCA"
 """
 
 import RNA
