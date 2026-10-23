@@ -139,6 +139,12 @@ class JobManager:
                 if process.returncode == 0:
                     metadata["status"] = JobStatus.COMPLETED.value
                     logger.info(f"Job {job_id} completed successfully")
+                elif (self._load_metadata(job_id) or {}).get("status") == JobStatus.CANCELLED.value:
+                    # cancel_job() persisted CANCELLED; the terminated process
+                    # must not be relabelled as a failure.
+                    metadata["status"] = JobStatus.CANCELLED.value
+                    metadata.pop("error", None)
+                    logger.info(f"Job {job_id} terminated by cancel request")
                 else:
                     metadata["status"] = JobStatus.FAILED.value
                     metadata["error"] = f"Process exited with code {process.returncode}"
@@ -150,6 +156,12 @@ class JobManager:
                 logger.error(f"Job {job_id} failed: {e}")
 
             finally:
+                # This worker holds an in-memory copy loaded at start; if
+                # cancel_job() has since persisted CANCELLED, keep it (BUG-AF).
+                persisted = self._load_metadata(job_id) or {}
+                if persisted.get("status") == JobStatus.CANCELLED.value:
+                    metadata["status"] = JobStatus.CANCELLED.value
+                    metadata["error"] = None
                 metadata["completed_at"] = datetime.now().isoformat()
                 self._save_metadata(job_id, metadata)
                 self._running_jobs.pop(job_id, None)
