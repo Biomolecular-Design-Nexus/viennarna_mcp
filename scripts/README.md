@@ -108,7 +108,13 @@ All scripts support JSON configuration files in `../configs/`:
 
 ## Testing Status
 
-✅ **Working**: mfe_prediction, partition_function, suboptimal_structures, consensus_structure, structure_comparison
-⚠️ **Partial**: boltzmann_sampling (needs ViennaRNA API adjustment)
+✅ **Working**: all six scripts — mfe_prediction, partition_function,
+suboptimal_structures, consensus_structure, structure_comparison,
+boltzmann_sampling
+
+> `boltzmann_sampling` used to return 0 structures and was marked
+> "⚠️ Partial (needs ViennaRNA API adjustment)". That was BUG-J: the fold
+> compound did not enable `uniq_ML`, without which stochastic backtracking
+> yields nothing. Fixed and verified (`5 unique structures from 30 samples`).
 
 See `../reports/step5_scripts.md` for detailed testing results and usage examples.
