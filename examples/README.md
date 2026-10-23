@@ -17,9 +17,14 @@ This directory contains example scripts and demo data for the ViennaRNA MCP tool
 
 ### RNA Sequences
 - `simple_rna.seq` - Simple RNA sequence for basic testing
-- `rnafold.seq` - Test sequence from ViennaRNA test suite
-- `rnafold.gquad.fa` - G-quadruplex forming sequences
-- `rnacofold.small.seq` - Small sequences for cofold testing
+- `rnafold.seq` - ViennaRNA test data: **3 sequences** (100/500/1000 nt), one per line.
+  Single-sequence tools reject it -- use `simple_rna.seq` for those.
+- `rnafold.gquad.fa` - G-quadruplex forming sequences: **multi-record FASTA** (20 records).
+- `rnacofold.small.seq` - Small sequences for cofold testing: **50 sequences** (151 nt each).
+
+> `read_sequence_file()` accepts exactly one sequence per file: a single FASTA
+> record (its sequence may wrap over several lines) or a single plain-text line.
+> Multi-sequence files raise `ValueError` instead of being silently concatenated.
 
 ### RNA Alignments
 - `demo_alignment.fa` - Simple 3-sequence alignment (FASTA format)

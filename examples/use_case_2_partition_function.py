@@ -14,7 +14,7 @@ Features:
 
 Example:
     python examples/use_case_2_partition_function.py --sequence "GAGUAGUGGAACCAGGCUAUGUUUGUGACUCGCAGACUAACA"
-    python examples/use_case_2_partition_function.py --input examples/data/rnafold.seq --save-probabilities
+    python examples/use_case_2_partition_function.py --input examples/data/simple_rna.seq --save-probabilities
 """
 
 import RNA
@@ -31,15 +31,38 @@ def read_sequence_file(filepath):
         with open(filepath, 'r') as f:
             content = f.read().strip()
 
-        # Handle FASTA format
         if content.startswith('>'):
-            lines = content.split('\n')
-            sequence = ''.join(line.strip() for line in lines[1:] if not line.startswith('>'))
+            # FASTA: one record per '>' header; a record's sequence may wrap.
+            records, current = [], []
+            for line in content.split('\n'):
+                line = line.strip()
+                if not line:
+                    continue
+                if line.startswith('>'):
+                    if current:
+                        records.append(''.join(current))
+                    current = []
+                else:
+                    current.append(line)
+            if current:
+                records.append(''.join(current))
+            if len(records) != 1:
+                print(f"Error: File '{filepath}' contains {len(records)} FASTA records, "
+                      "but a single sequence is required.", file=sys.stderr)
+                sys.exit(1)
+            sequence = records[0]
         else:
-            # Plain text format
-            sequence = content.replace('\n', '').replace(' ', '')
+            # Plain text: exactly one sequence per file (a single non-empty line).
+            lines = [line.strip() for line in content.split('\n') if line.strip()]
+            if len(lines) != 1:
+                print(f"Error: File '{filepath}' contains {len(lines)} sequences (one per line), "
+                      "but a single sequence is required. Split the file, or wrap a single "
+                      "sequence in FASTA (a '>name' header followed by the sequence).",
+                      file=sys.stderr)
+                sys.exit(1)
+            sequence = lines[0]
 
-        return sequence.upper()
+        return sequence.replace(' ', '').upper()
     except FileNotFoundError:
         print(f"Error: File '{filepath}' not found.", file=sys.stderr)
         sys.exit(1)
@@ -157,7 +180,7 @@ def main():
         epilog="""
 Examples:
   %(prog)s --sequence "GAGUAGUGGAACCAGGCUAUGUUUGUGACUCGCAGACUAACA"
-  %(prog)s --input examples/data/rnafold.seq --save-probabilities --output results.txt
+  %(prog)s --input examples/data/simple_rna.seq --save-probabilities --output results.txt
         """
     )
 

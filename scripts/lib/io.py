@@ -11,7 +11,15 @@ from typing import Union
 
 def read_sequence_file(filepath: Union[str, Path]) -> str:
     """
-    Read sequence from file. Supports FASTA and plain text formats.
+    Read a single sequence from file. Supports FASTA and plain text formats.
+
+    Exactly ONE sequence is accepted:
+      * FASTA - one '>' record (its sequence may wrap over several lines);
+      * plain text - a single non-empty line.
+
+    Multi-sequence files (e.g. examples/data/rnafold.seq, which holds three
+    sequences, or any multi-record FASTA) are rejected instead of being
+    silently concatenated into one chimeric sequence.
 
     Extracted from: examples/use_case_*.py
     Simplified for MCP usage.
@@ -24,7 +32,7 @@ def read_sequence_file(filepath: Union[str, Path]) -> str:
 
     Raises:
         FileNotFoundError: If file doesn't exist
-        ValueError: If file is empty or invalid
+        ValueError: If file is empty, invalid, or holds more than one sequence
     """
     filepath = Path(filepath)
 
@@ -40,15 +48,39 @@ def read_sequence_file(filepath: Union[str, Path]) -> str:
     if not content:
         raise ValueError(f"File '{filepath}' is empty")
 
-    # Handle FASTA format
     if content.startswith('>'):
-        lines = content.split('\n')
-        sequence = ''.join(line.strip() for line in lines[1:] if not line.startswith('>'))
+        # FASTA: one record per '>' header; a record's sequence may wrap.
+        records, current = [], []
+        for line in content.split('\n'):
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith('>'):
+                if current:
+                    records.append(''.join(current))
+                current = []
+            else:
+                current.append(line)
+        if current:
+            records.append(''.join(current))
+        if len(records) != 1:
+            raise ValueError(
+                f"File '{filepath}' contains {len(records)} FASTA records, but a "
+                "single sequence is required. Split the file, or pass one sequence."
+            )
+        sequence = records[0]
     else:
-        # Plain text format
-        sequence = content.replace('\n', '').replace(' ', '')
+        # Plain text: exactly one sequence per file (a single non-empty line).
+        lines = [line.strip() for line in content.split('\n') if line.strip()]
+        if len(lines) != 1:
+            raise ValueError(
+                f"File '{filepath}' contains {len(lines)} sequences (one per line), "
+                "but a single sequence is required. Split the file, or wrap a single "
+                "sequence in FASTA (a '>name' header followed by the sequence)."
+            )
+        sequence = lines[0]
 
-    return sequence.upper()
+    return sequence.replace(' ', '').upper()
 
 
 def validate_rna_sequence(sequence: str) -> str:

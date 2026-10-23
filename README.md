@@ -483,7 +483,7 @@ The `examples/data/` directory contains sample data for testing:
 | `demo_alignment.fa` | 3-sequence alignment | Consensus structure | Multi-sequence FASTA alignment |
 | `structure1.db` | Example structure | Structure comparison | `((....))` |
 | `structure2.db` | Example structure | Structure comparison | `((....))` |
-| `rnafold.seq` | ViennaRNA test data | Various tools | Standard test sequences |
+| `rnafold.seq` | ViennaRNA test data (**3 sequences**) | Reference only | Multi-sequence; single-sequence `--input` rejects it (use `simple_rna.seq`) |
 | `rnafold.gquad.fa` | G-quadruplex sequences | Specialized analysis | G-rich sequences |
 | `alignment_fasta.fa` | Larger alignment | Consensus prediction | Extended alignment |
 
