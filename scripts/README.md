@@ -32,8 +32,10 @@ export PYTHONPATH=./scripts:$PYTHONPATH
 # Run a script
 python scripts/mfe_prediction.py --sequence "GGGAAACCC" --output results/output.txt
 
-# With custom config
-python scripts/mfe_prediction.py --input FILE --config configs/custom.json
+# With one of the shipped configs (or your own JSON with the same flat keys)
+python scripts/mfe_prediction.py \
+  --input examples/data/simple_rna.seq \
+  --config configs/mfe_prediction_config.json
 ```
 
 ## Example Commands
