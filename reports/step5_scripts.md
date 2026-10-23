@@ -416,6 +416,16 @@ def predict_mfe_structure(sequence: str, output_file: str = None) -> dict:
     return run_mfe_prediction(input_data=sequence, output_file=output_file)
 ```
 
+> ⚠️ **历史示例注记（2026-10-23，BUG-W 同模式残留）**
+> 上面的 `from scripts.mfe_prediction import run_mfe_prediction` 与
+> `run_mfe_prediction(input_data=sequence, ...)` 都有问题：
+> ① 脚本内部用 `from lib.io import ...`，直接 `from scripts.<mod> import` 会报
+>    `ModuleNotFoundError: No module named 'lib'`——需先把 `scripts/` 放进 `sys.path`
+>    （`src/server.py:16-18` 就是这么做的），再平级导入；
+> ② `input_data=` 是**文件路径**，序列字符串要走 `sequence=`（BUG-F）。
+> 现行正确写法见 `scripts/README.md` 的「For MCP Wrapping」一节。
+> **本段历史示例保留原样、未改写，仅加注记。**
+
 ---
 
 ## Files Created
