@@ -66,14 +66,28 @@ Common functions are in `scripts/lib/`:
 
 ## For MCP Wrapping (Step 6)
 
-Each script exports a main function that can be wrapped:
+Each script exports a main function that can be wrapped. Put the `scripts/`
+directory on `sys.path` first (this is exactly what `src/server.py` does) and
+import the module by its own name. The scripts use `from lib.io import ...`, so
+`from scripts.mfe_prediction import ...` fails with
+`ModuleNotFoundError: No module named 'lib'`:
+
 ```python
-from scripts.mfe_prediction import run_mfe_prediction
+import sys
+from pathlib import Path
+
+MCP_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(MCP_ROOT / "scripts"))
+
+from mfe_prediction import run_mfe_prediction
 
 # In MCP tool:
 @mcp.tool()
 def predict_mfe_structure(sequence: str, output_file: str = None):
-    return run_mfe_prediction(input_data=sequence, output_file=output_file)
+    # note: the sequence goes in `sequence=`, not `input_data=` (that one is a
+    # file path) -- see BUG-F
+    return run_mfe_prediction(input_data=None, sequence=sequence,
+                              output_file=output_file)
 ```
 
 ## Configuration Files
