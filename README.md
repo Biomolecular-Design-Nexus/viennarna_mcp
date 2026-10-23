@@ -200,19 +200,31 @@ claude mcp add ViennaRNA -- $(pwd)/env/bin/python $(pwd)/src/server.py
 claude mcp list
 ```
 
-### Option 3: Configure in settings.json
+### Option 3: Configure via `.mcp.json` / user config
 
-Add to `~/.claude/settings.json`:
+Claude Code does **not** read `mcpServers` from `~/.claude/settings.json`
+(that file holds `env`, permissions, etc.). Use one of these instead:
+
+**Project scope** — create `.mcp.json` in the repo root (this is what
+`claude mcp add --scope project ...` writes):
 
 ```json
 {
   "mcpServers": {
     "ViennaRNA": {
+      "type": "stdio",
       "command": "/path/to/viennarna_mcp/env/bin/python",
-      "args": ["/path/to/viennarna_mcp/src/server.py"]
+      "args": ["/path/to/viennarna_mcp/src/server.py"],
+      "env": {}
     }
   }
 }
+```
+
+**User scope** — available in every project, written to `~/.claude.json`:
+
+```bash
+claude mcp add --scope user ViennaRNA -- /path/to/viennarna_mcp/env/bin/python /path/to/viennarna_mcp/src/server.py
 ```
 
 ---
