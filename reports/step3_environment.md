@@ -64,6 +64,14 @@ mamba run -p ./env pip install loguru click pandas numpy tqdm
 mamba run -p ./env pip install --force-reinstall --no-cache-dir fastmcp
 ```
 
+> ⚠️ **历史命令注记（2026-10-23，BUG-A 同模式残留）**
+> 上面 `mamba install -p ./env -c bioconda viennarna -y` 未约束 `gsl`。在
+> bioconda `viennarna 2.7.x` + `gsl 2.7` 组合下会得到 ABI 不兼容的环境：
+> `ImportError: libgsl.so.25: cannot open shared object file`（`RNA` 模块无法导入）。
+> 现行正确做法见 `quick_setup.sh` 与主 README：
+> `mamba install -c bioconda viennarna 'gsl=2.6' -p ./env -y`
+> （解析到 ABI 匹配的 `viennarna 2.6.4`）。**本段历史命令保留原样、未改写，仅加注记。**
+
 ## Verification Status
 - ✅ Main environment (./env) functional
 - ✅ Core imports working (RNA, fastmcp, loguru, click, pandas, numpy)
