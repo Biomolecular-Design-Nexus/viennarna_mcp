@@ -26,7 +26,7 @@
 "Generate suboptimal structures for sequence='GGGGAAAACCCC' with energy_range=3.0 and max_structures=20"
 
 ### Prompt 8: Structure Comparison
-"Compare RNA structures using compare_rna_structures with structure1='(((....)))' and structure2='(((...)))'"
+"Compare RNA structures using compare_rna_structures with structure1='(((..)))' and structure2='((....))'"
 
 ### Prompt 9: Consensus Structure
 "Predict consensus structure from examples/data/demo_alignment.fa"

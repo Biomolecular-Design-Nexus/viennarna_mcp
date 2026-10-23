@@ -257,7 +257,7 @@ Use predict_consensus_structure with alignment_file @examples/data/demo_alignmen
 
 #### Structure Comparison
 ```
-Use compare_rna_structures with structure1 "((.....))" and structure2 "((....))"
+Use compare_rna_structures with structure1 "(((..)))" and structure2 "((....))"
 ```
 
 #### Long-Running Tasks (Submit API)
