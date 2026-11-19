@@ -190,6 +190,9 @@ fastmcp install claude-code src/server.py --name ViennaRNA \
   --with loguru --with viennarna --with numpy
 ```
 
+> `fastmcp install` requires `uv`. If `uv` is unavailable, use Option 2 below;
+> the `claude mcp add` path uses the project environment directly.
+
 ### Option 2: Manual Installation for Claude Code
 
 ```bash
@@ -543,7 +546,11 @@ claude mcp list
 
 # Re-add if needed
 claude mcp remove ViennaRNA
-fastmcp install claude-code src/server.py --name ViennaRNA
+fastmcp install claude-code src/server.py --name ViennaRNA \
+  --with loguru --with numpy --with viennarna
+
+# If uv is unavailable, use the environment interpreter directly:
+claude mcp add ViennaRNA -- "$(pwd)/env/bin/python" "$(pwd)/src/server.py"
 ```
 
 **Problem:** Tools not working
