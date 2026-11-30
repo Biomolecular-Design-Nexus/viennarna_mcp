@@ -1,0 +1,26 @@
+{
+  "mcp_name": "viennarna_mcp",
+  "image": "viennarna_mcp:latest",
+  "image_size": "1.67GB",
+  "gpu": false,
+  "docker_args": [],
+  "docker_volumes": [],
+  "weights_baked": [],
+  "smoke_test": {
+    "initialize": "pass",
+    "tools_list": 17,
+    "sync_call": {
+      "tool": "predict_mfe_structure",
+      "result": "pass",
+      "evidence": "input_file=examples/data/simple_rna.seq -> structure ..(((((........)))))(((((((...))))))).....  mfe -8.80 kcal/mol (ViennaRNA 2.7.1)"
+    },
+    "async_job": {"tool": "submit_mfe_prediction", "result": "pass"}
+  },
+  "known_issues": [
+    "predict_mfe_structure(sequence=...) fails with 'Input file not found: <sequence>': src/server.py:133-142 passes the sequence as input_data, and scripts/mfe_prediction.py:84 treats input_data as a file path. Pass input_file instead (same pattern likely in the other sequence-accepting sync tools).",
+    "Job manager turns booleans into '--flag False' (src/jobs/manager.py:104), so submit_partition_function (save_probabilities) fails with 'unrecognized arguments: False'; same for any submit_* tool with a bool arg.",
+    "get_job_result only looks for output in the job directory: when output_dir is given to a submit_* tool, the job completes and writes the file but get_job_result returns 'No output file found'.",
+    "Job subprocess is launched with env={'PYTHONPATH': ...} only (src/jobs/manager.py:121), dropping PATH/HOME; harmless here because sys.executable is absolute."
+  ],
+  "status": "success"
+}
